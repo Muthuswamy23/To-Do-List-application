@@ -1,0 +1,220 @@
+*{
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 100vh;
+}
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    display:flex;
+    background-color: #4a90e2;
+    color: azure;
+    width: 100%;
+    font-size: .65rem;
+    padding: .4rem .6rem;
+    z-index: 2;
+}
+.bx{
+    font-size: 27px;
+    margin-right: 10px;
+}
+.sideBar{
+    position: fixed;
+    top: 55px;
+    left: 0;
+    width: 310px;
+    height: 100%;
+    background-color: transparent;
+    padding: 1rem .5rem;
+    border-right: 0.5px solid #000;
+
+}
+.sideBar .sideBarList{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; 
+    margin-bottom:20px ;
+    margin-right: 20px;
+}
+.sideBar .sideBarList .menuItems{
+    margin-bottom: 7px;
+    position: relative;
+    background-color: transparent;
+    height: 2.8rem;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #000;
+    padding: 10px 20px;
+    border: 1px solid whitesmoke;
+    border-radius: 05px;
+    transition: 0.5s;
+}
+#important-count,
+#total-count,
+#completed-count{
+    position: absolute;
+    right: 10px;
+}
+.sideBar .sideBarList .menuItems:hover{
+    border: 1px solid grey;
+    border-radius: 05px;
+    transition: 0.5s;
+}
+a{
+    text-decoration: none;
+    color: #000;
+}
+
+.sideBar .sideBarList .menu{
+    background-color: transparent;
+    border: none;
+    text-align: end;
+}
+.bx-menu{
+    font-size: 2rem;
+    padding-bottom: 10px;
+}
+.main{
+    position: relative;
+    top: 85px;
+    left: 310px;
+    padding-left: 10px;
+    margin-top: 10px;
+    width: 80%;
+    height:100vh;
+    z-index: 1;
+}
+.logo{
+    display: flex;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+.bx-clipboard{
+    font-size: 48px;
+}
+.inputBox{
+    position: relative;
+    display: flex;
+    margin-bottom: 10px;
+}
+.inputBox input {
+    width: 100%;
+    height: 50px;
+    padding: 0.5rem;
+    border: 1px solid #000;
+    border-radius: 9px;
+    transition: .5s;
+    text-transform:capitalize;
+}
+
+.inputBox .Btn {
+    position: absolute;
+    right: 10px;
+    margin: 10px;
+    font-size: 1.1rem;
+    width: 150px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    background-color: black;
+    color: #fff;
+
+}
+.inputBox label{
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    transform: translateY(-50%);
+    transition:.5s;
+    pointer-events: none;
+}
+.inputBox input:focus~label,
+.inputBox input:valid~label{
+    opacity: 1;
+    top: 0;
+    left: 10px;
+    font-size: 12px;
+    background-color: #fff;
+    color: #4a90e2;
+    padding: 0 12px;
+}
+
+.completed{
+    text-decoration:line-through;
+}
+#tasklist{
+    margin-top: 10px;
+    list-style: none;
+}
+.listItem{
+    position: relative;
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #000;
+    border-radius: 9px;
+    display: flex;
+    transition: 0.5s ease;
+}
+.delete-btn{
+    position: absolute;
+    right: 10px;
+    font-size: 1rem;
+    width: 100px;
+    outline: none;
+    border: 1px solid red;
+    border-radius: 10px;
+    background-color: red;
+    color: #fff;
+    transition: 0.5s;    
+}
+.span{
+    margin-left: 15px;
+    font-size: 1rem ;
+    font-weight: 400 ;
+}
+.check{
+    position: relative;
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+    border:6px solid #4a90e2;
+    border-radius: 50px;
+    background-color: #4a90e2;
+    transition: 0.5s;
+}
+.star-icon{
+    position: absolute;
+    right: 20%;
+    color: #4a90e2;
+}
+.summa{
+    position: absolute;
+    top: 30%;
+    left: 35%;
+    display: flex;
+    color: black;
+    flex-direction: column;
+    opacity: .19;
+    transition:opacity .5s ease ;
+    z-index: -1;
+}
+.summa .bx-task{
+    font-size: 300px;
+}
+.summa .adds{
+    text-align: center;
+    font-size: 45px;
+    font-weight: 1000;
+}
+.hidden{
+    opacity: 0;
+}

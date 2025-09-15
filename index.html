@@ -3,9 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>To Do</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 </head>
 <body>
-    
+    <header>
+        <i class='bx bx-notepad'></i>
+        <h1>To Do.</h1>
+    </header>
+    <nav class="sideBar">
+        <ul class="sideBarList">
+            <li class="menuItems menu"><i class='bx bx-menu'></i></i></li>
+            <li class="menuItems">
+                <i class='bx bx-calendar'></i>
+                <a href="#"><span class="ItemName">Today</span></a>
+            </li>
+            <li class="menuItems">
+                <i class='bx bx-star'></i>
+                <a href="#" id="important-link"><span class="ItemName">Important</span><span id="important-count"></span></a>
+            </li>
+            <li class="menuItems">
+                <i class='bx bx-like'></i>
+                <a href="#"><span class="ItemName">Completed</span><span id="completed-count"></span></a>
+            </li>
+            <li class="menuItems">
+                <i class='bx bx-task'></i>
+                <a href="#"><span class="ItemName">Tasks</span><span id="total-count"></span></a>
+            </li>
+        </ul>
+        <hr>
+    </nav>
+    <main class="main">
+        <section class="logo">
+            <i class='bx bx-clipboard'></i>
+            <h1 class="Logo">Tasks</h1>
+        </section>
+        <div class="inputBox">
+            <input type="text" id="InputBox" required>
+            <label>Add text</label>
+            <button class="Btn" onclick='addTask()'>Add</button>
+        </div>
+        <hr>
+        <label class="summa" id="emptyIcon"><i class='bx bx-task'></i><span class="adds">No tasks yet</span></label>
+        <ul id="tasklist">
+            <li class="listItem">
+                <input type="checkbox"class="check">
+                <span class="span">Task 1</span>
+                <button class="delete-btn">Delete</button> </li>
+            <li class="listItem">
+                <input type="checkbox"class="check">
+                <span class="span">Task 2</span>
+                <button class="delete-btn">Delete</button> </li>
+            <li class="listItem">
+                <input type="checkbox" class="check">
+                <span class="span">Task 3</span>
+                <button class="delete-btn">Delete</button> </li>
+        </ul>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
+
+
