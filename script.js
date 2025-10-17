@@ -69,9 +69,9 @@ function displayTask(){
 
 
 
-            const deleteBtn=document.createElement('button');
-            deleteBtn.textContent="delete";
-            deleteBtn.className="delete-btn";
+            const deleteBtn=document.createElement('i');
+            deleteBtn.textContent="";
+            deleteBtn.className='bx bx-trash';
 
             deleteBtn.addEventListener('click',(event)=>{
                 event.stopPropagation();
@@ -88,6 +88,8 @@ function displayTask(){
 
         });
 }
+
+
 
 
 function addTask(){
@@ -107,6 +109,15 @@ function addTask(){
 
     input.value='';
 }
+let input=document.getElementById('InputBox');
+input.addEventListener('keypress', function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault(); // prevent default form submission
+        addTask(); // call the addTask function
+    }
+});
+
+
 
 function toggleComplete(taskId){
     tasks=tasks.map(task=>{
@@ -141,6 +152,30 @@ document.getElementById('important-link').addEventListener('click', (event) => {
     showImportantOnly = !showImportantOnly;
     displayTask();
 });
+function toggleDarkMode() {
+    const body = document.body;
+    const moonIcon = document.getElementById('moon-icon');
+    const sunIcon = document.getElementById('sun-icon');
 
+    body.classList.toggle('dark-mode');
 
+    if(body.classList.contains('dark-mode')) {
+        moonIcon.style.display = 'none';
+        sunIcon.style.display = 'inline';
+        localStorage.setItem('darkMode', 'enabled');
+    } else {
+        moonIcon.style.display = 'inline';
+        sunIcon.style.display = 'none';
+        localStorage.setItem('darkMode', 'disabled');
+    }
+}
+
+// Load saved mode on page load
+window.onload = () => {
+    if(localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('moon-icon').style.display = 'none';
+        document.getElementById('sun-icon').style.display = 'inline';
+    }
+};
 displayTask();

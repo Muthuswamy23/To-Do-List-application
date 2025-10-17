@@ -12,35 +12,49 @@
 </head>
 <body>
     <header>
-        <i class='bx bx-notepad'></i>
-        <h1>To Do.</h1>
+         <div class="header">
+            <i class='bx bx-notepad'></i>
+            <h1>To Do.</h1>
+        </div>
+        <div class="user">
+            <p>Username</p>
+            <i class='bx bx-user-circle'></i>
+        </div>
+        <div class="login-btn">
+            <button><a href="./login.html">Login</a></button>
+        </div>
     </header>
     <nav class="sideBar">
+        <h1 class="menu"><i class='bx bx-menu bx-color'></i></h1>
         <ul class="sideBarList">
-            <li class="menuItems menu"><i class='bx bx-menu'></i></i></li>
             <li class="menuItems">
-                <i class='bx bx-calendar'></i>
+                <i class='bx bx-calendar bx-color'></i>
                 <a href="#"><span class="ItemName">Today</span></a>
             </li>
             <li class="menuItems">
-                <i class='bx bx-star'></i>
+                <i class='bx bx-star bx-color'></i>
                 <a href="#" id="important-link"><span class="ItemName">Important</span><span id="important-count"></span></a>
             </li>
             <li class="menuItems">
-                <i class='bx bx-like'></i>
+                <i class='bx bx-like bx-color'></i>
                 <a href="#"><span class="ItemName">Completed</span><span id="completed-count"></span></a>
             </li>
             <li class="menuItems">
-                <i class='bx bx-task'></i>
+                <i class='bx bx-task bx-color'></i>
                 <a href="#"><span class="ItemName">Tasks</span><span id="total-count"></span></a>
             </li>
         </ul>
-        <hr>
+        <hr class="hr">
     </nav>
     <main class="main">
         <section class="logo">
             <i class='bx bx-clipboard'></i>
-            <h1 class="Logo">Tasks</h1>
+            <h1 class="Logo">Tasks </h1>
+            <button onclick="toggleDarkMode()" class="dark-mode-btn">
+                <i id="moon-icon" class='bx bx-moon bx-mode' ></i>
+                <i id="sun-icon" class='bx bx-sun bx-mode' style="display: none;"></i>
+            </button>
+
         </section>
         <div class="inputBox">
             <input type="text" id="InputBox" required>
@@ -48,7 +62,7 @@
             <button class="Btn" onclick='addTask()'>Add</button>
         </div>
         <hr>
-        <label class="summa" id="emptyIcon"><i class='bx bx-task'></i><span class="adds">No tasks yet</span></label>
+        <label class="summa" id="emptyIcon"><i class='bx bx-sad' ></i><span class="adds">No tasks yet</span></label>
         <ul id="tasklist">
             <li class="listItem">
                 <input type="checkbox"class="check">
